@@ -71,8 +71,8 @@
 
             <!-- Pagination -->
             @if($projects->hasPages())
-            <div class="mt-10">
-                {{ $projects->links() }}
+            <div class="mt-16 flex justify-center">
+                {{ $projects->links('partials.pagination') }}
             </div>
             @endif
         </div>

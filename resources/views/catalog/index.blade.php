@@ -72,8 +72,8 @@
 
             <!-- Pagination -->
             @if($products->hasPages())
-                <div class="mt-20 flex justify-center">
-                    {{ $products->links('vendor.pagination.tailwind') }}
+                <div class="mt-16 flex justify-center">
+                    {{ $products->links('partials.pagination') }}
                 </div>
             @endif
         </main>
