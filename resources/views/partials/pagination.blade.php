@@ -68,13 +68,16 @@
             @endif
         </div>
 
-        {{-- Result summary (numbers are cast to int, so raw output is safe) --}}
-        <p class="text-[13px] text-gray-500">
-            {!! __('pagination.showing', [
-                'from' => $num($paginator->firstItem()),
-                'to' => $num($paginator->lastItem()),
-                'total' => $num($paginator->total()),
-            ]) !!}
-        </p>
+        {{-- Result summary (numbers are cast to int, so raw output is safe).
+             Hidden on out-of-range pages (e.g. ?page=2 with 11 items) where firstItem() is null. --}}
+        @if ($paginator->firstItem())
+            <p class="text-[13px] text-gray-500">
+                {!! __('pagination.showing', [
+                    'from' => $num($paginator->firstItem()),
+                    'to' => $num($paginator->lastItem()),
+                    'total' => $num($paginator->total()),
+                ]) !!}
+            </p>
+        @endif
     </nav>
 @endif
